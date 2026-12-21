@@ -61,6 +61,10 @@ body.modal-open {
   overflow: hidden;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img, svg {
   max-width: 100%;
 }
