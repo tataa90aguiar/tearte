@@ -35,6 +35,7 @@ window.TEARTE_SITE_CONFIG = {
   SERVICES_PT: [
     {
       id: "tarot-2027",
+      slug: "tarot-2027",
       num: "01",
       name: "Leitura de Tarot 2027",
       subtitle: "Clareza prática para escolhas e direção do ano",
@@ -48,6 +49,8 @@ window.TEARTE_SITE_CONFIG = {
       isApplication: false,
       txid: "TEARTETAROT27",
       infinitePayUrl: "",
+      youtubeId: "",
+      youtubeTitle: "",
       description: "Uma leitura direta e estruturada para enxergar prioridades, tensões e oportunidades reais do seu momento em 2027. Ideal para quem precisa de clareza objetiva sem precisar marcar uma chamada ao vivo.",
       deliverables: [
         "Resposta completa em áudios organizados + resumo em texto no WhatsApp",
@@ -58,6 +61,7 @@ window.TEARTE_SITE_CONFIG = {
     },
     {
       id: "consulta-1h",
+      slug: "consulta-mapa-natal",
       num: "02",
       name: "Consulta Online 1h",
       subtitle: "Mapa Natal ou Previsão 2027 + 3 perguntas no Tarot",
@@ -71,6 +75,8 @@ window.TEARTE_SITE_CONFIG = {
       isApplication: false,
       txid: "TEARTECONS1H",
       infinitePayUrl: "",
+      youtubeId: "iMMVXjhGRSw",
+      youtubeTitle: "Astrologia para criadoras: o mapa natal como ferramenta de autocriação",
       description: "O encontro mais completo para quem quer visão imediata e aplicável. Investigamos seu Mapa Natal ou os trânsitos de 2027 com linguagem simbólica clara e encerramos com 3 perguntas objetivas no Tarot.",
       deliverables: [
         "Sessão individual ao vivo (1h) por videochamada",
@@ -81,6 +87,7 @@ window.TEARTE_SITE_CONFIG = {
     },
     {
       id: "revolucao-solar",
+      slug: "revolucao-solar",
       num: "03",
       name: "Revolução Solar",
       subtitle: "Panorama estratégico dos próximos 12 meses",
@@ -94,6 +101,8 @@ window.TEARTE_SITE_CONFIG = {
       isApplication: false,
       txid: "TEARTEREVSOL",
       infinitePayUrl: "",
+      youtubeId: "8KsBvroFLwY",
+      youtubeTitle: "Revolução Solar: Os 4 Pilares que Definem o Seu Ano",
       description: "O mapa do seu ano pessoal, válido de um aniversário ao outro. Organiza prioridades, janelas de movimento, desafios e aprendizados centrais para você planejar projetos e rotina no ritmo certo.",
       deliverables: [
         "Sessão individual ao vivo (1h30) por videochamada",
@@ -104,6 +113,7 @@ window.TEARTE_SITE_CONFIG = {
     },
     {
       id: "sinastria",
+      slug: "sinastria",
       num: "04",
       name: "Sinastria",
       subtitle: "Relações, sociedades e parcerias criativas",
@@ -117,6 +127,8 @@ window.TEARTE_SITE_CONFIG = {
       isApplication: false,
       txid: "TEARTESINAST",
       infinitePayUrl: "",
+      youtubeId: "lu62iuOVhl4",
+      youtubeTitle: "7 razões para fazer Sinastria (O mapa da relação)",
       description: "A leitura comparada entre dois mapas (parceria afetiva, sociedade ou conexão criativa). Mostra pontos naturais de fluidez, onde surgem ruídos de comunicação e quais acordos sustentam a relação.",
       deliverables: [
         "Sessão ao vivo (2h) — individual ou com as duas pessoas",
@@ -127,6 +139,7 @@ window.TEARTE_SITE_CONFIG = {
     },
     {
       id: "consultoria-criadora",
+      slug: "consultoria-criadora",
       num: "05",
       name: "Consultoria Criadora",
       subtitle: "Acompanhamento de 4 sessões + Mapa da Identidade Criadora",
@@ -140,6 +153,8 @@ window.TEARTE_SITE_CONFIG = {
       isApplication: true,
       txid: "TEARTECONSCRI",
       infinitePayUrl: "",
+      youtubeId: "",
+      youtubeTitle: "",
       description: "Processo estruturado para mulheres que vivem da própria agenda e querem organizar identidade criadora, voz, ritmo de trabalho e projetos autorais usando o mapa astral como bússola prática.",
       deliverables: [
         "4 sessões individuais de acompanhamento e estruturação",

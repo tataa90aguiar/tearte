@@ -191,6 +191,11 @@
 
       var btnText = svc.isApplication ? appCtaLabel : ctaLabel;
       var featuredClass = svc.featured ? " is-featured" : "";
+      var detailLinkHtml = "";
+      if (LANG === "pt" && svc.slug) {
+        var detailLabel = svc.youtubeId ? "Ver página e vídeo →" : "Ver detalhes →";
+        detailLinkHtml = '<a href="./' + escapeHtml(svc.slug) + '/" class="text-link row-detail-link">' + detailLabel + "</a>";
+      }
 
       return (
         '<article class="editorial-row' + featuredClass + '" data-service-id="' + escapeHtml(svc.id) + '" data-category="' + escapeHtml(svc.category || "all") + '">' +
@@ -206,9 +211,12 @@
           "</div>" +
           '<div class="row-side">' +
             '<div class="row-price">' + escapeHtml(svc.priceLabel) + "</div>" +
-            '<button type="button" class="btn ' + (svc.featured ? "btn-primary" : "btn-dark") + ' btn-sm js-open-service" data-service-id="' + escapeHtml(svc.id) + '">' +
-              escapeHtml(btnText) +
-            "</button>" +
+            '<div class="row-side-links">' +
+              '<button type="button" class="btn ' + (svc.featured ? "btn-primary" : "btn-dark") + ' btn-sm js-open-service" data-service-id="' + escapeHtml(svc.id) + '">' +
+                escapeHtml(btnText) +
+              "</button>" +
+              detailLinkHtml +
+            "</div>" +
           "</div>" +
         "</article>"
       );
@@ -240,6 +248,74 @@
       });
 
       track("filter_services", { filter: filter, language: LANG });
+    });
+  }
+
+  /* ========================================================================
+     6b. Lite YouTube Embed (carrega o player apenas ao clicar)
+     ======================================================================== */
+  function initLiteYouTube() {
+    document.querySelectorAll("[data-yt-service]").forEach(function (section) {
+      var serviceId = section.getAttribute("data-yt-service");
+      var svc = findServiceById(serviceId);
+      var heroVideoBtn = document.querySelector(".js-hero-video-cta");
+
+      if (!svc || !svc.youtubeId) {
+        section.hidden = true;
+        if (heroVideoBtn) heroVideoBtn.hidden = true;
+        return;
+      }
+
+      var slot = section.querySelector("[data-yt-slot]");
+      if (!slot) return;
+
+      var videoId = svc.youtubeId;
+      var videoTitle = svc.youtubeTitle || ("Vídeo — " + svc.name);
+      var captionEl = section.querySelector("[data-yt-caption]");
+      if (captionEl) captionEl.textContent = videoTitle + " — Thaís Aguiar";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "yt-lite";
+      btn.setAttribute("aria-label", "Assistir vídeo: " + videoTitle);
+
+      var thumb = document.createElement("img");
+      thumb.src = "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/maxresdefault.jpg";
+      thumb.alt = videoTitle;
+      thumb.loading = "lazy";
+      thumb.addEventListener("error", function () {
+        if (thumb.src.indexOf("hqdefault.jpg") === -1) {
+          thumb.src = "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/hqdefault.jpg";
+        }
+      });
+
+      var play = document.createElement("span");
+      play.className = "yt-play-btn";
+      play.setAttribute("aria-hidden", "true");
+      play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>';
+
+      btn.appendChild(thumb);
+      btn.appendChild(play);
+
+      btn.addEventListener("click", function () {
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+        iframe.title = videoTitle;
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        btn.replaceWith(iframe);
+        track("play_service_video", {
+          service_id: svc.id,
+          youtube_id: videoId,
+          language: LANG
+        });
+      });
+
+      slot.innerHTML = "";
+      slot.appendChild(btn);
+      section.hidden = false;
+      if (heroVideoBtn) heroVideoBtn.hidden = false;
     });
   }
 
@@ -537,6 +613,7 @@
     initMobileMenu();
     hydrateDynamicLinks();
     renderServicesList();
+    initLiteYouTube();
     initFilters();
     initModalListeners();
 
