@@ -21,9 +21,9 @@ window.TEARTE_SITE_CONFIG = {
   },
 
   LINKS: {
-    plannerPtPage: "https://tataa90aguiar.github.io/plannerastral2027/",
+    plannerPtPage: "https://planner.tearteastrologia.com.br/",
     plannerPtCheckout: "https://pay.hotmart.com/B109033269P",
-    plannerEnPage: "https://tataa90aguiar.github.io/plannerastral2027/en/",
+    plannerEnPage: "https://planner.tearteastrologia.com.br/en/",
     plannerEnCheckout: "",
     cicloCriadorUrl: "",
     substackUrl: "",
