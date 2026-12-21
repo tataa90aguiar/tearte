@@ -414,7 +414,7 @@
 
     return (
       '<div class="modal-step">' +
-        '<div class="modal-step-title"><span class="modal-step-badge">1</span> Pagamento direto (caixa rápido)</div>' +
+        '<div class="modal-step-title"><span class="modal-step-badge">1</span> Escolha como pagar</div>' +
         '<div class="pay-tabs" role="tablist">' +
           '<button type="button" class="pay-tab is-active" data-pay-tab="pix" role="tab" aria-selected="true">Pix (na hora, taxa zero)</button>' +
           '<button type="button" class="pay-tab" data-pay-tab="card" role="tab" aria-selected="false">Cartão (InfinitePay)</button>' +
