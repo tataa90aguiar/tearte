@@ -133,7 +133,7 @@
       } else if (key === "whatsapp-general-en") {
         el.setAttribute("href", buildWhatsAppUrl("Hi Thaís! I came from the TEARTE website and have a question about a reading."));
       } else if (key === "instagram") {
-        el.setAttribute("href", links.instagram || "https://www.instagram.com/tearteastrologia/");
+        el.setAttribute("href", links.instagram || "https://www.instagram.com/tearte.astrologia/");
       } else if (key === "threads") {
         el.setAttribute("href", links.threads || "https://www.threads.net/@tearteastrologia");
       } else if (key === "facebook") {

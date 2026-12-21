@@ -27,7 +27,7 @@ window.TEARTE_SITE_CONFIG = {
     plannerEnCheckout: "",
     cicloCriadorUrl: "",
     substackUrl: "",
-    instagram: "https://www.instagram.com/tearteastrologia/",
+    instagram: "https://www.instagram.com/tearte.astrologia/",
     threads: "https://www.threads.net/@tearteastrologia",
     facebook: "https://www.facebook.com/search/top?q=Tearte%20Astrologia"
   },
