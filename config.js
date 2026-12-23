@@ -12,7 +12,7 @@ window.TEARTE_SITE_CONFIG = {
   GA4_ID: "G-94EK028DNR",
   WHATSAPP_NUMBER: "5511986358824",
   GOOGLE_CALENDAR_URL: "https://calendar.app.google/5zRSAjLqL4wmq7xG7",
-  CONTACT_EMAIL: "astrologathais@jim.com",
+  CONTACT_EMAIL: "contato@tearteastrologia.com.br",
 
   PIX: {
     key: "astrologathais@jim.com",
@@ -26,6 +26,7 @@ window.TEARTE_SITE_CONFIG = {
     plannerEnPage: "https://planner.tearteastrologia.com.br/en/",
     plannerEnCheckout: "",
     cicloCriadorUrl: "",
+    newsletterFormAction: "https://33a387c1.sibforms.com/serve/MUIFAIuYfrdWl_iZOy69IRJcJ0Z1-SY1YaEU3wXbo3xf6mlY54SCYo-x8Kb7GskAsefbfV76_mNABv2WhoF3jdIC6tgoFnUpWHgUWdsK7VDyzk6XKvj8IbaGPHbpSG9iC8sOScu8jdt-6LFsvYdWImxdKGxBHIpMAKZCEmkCmRNCI3T611cUCcI7ej9WLbHE1bt6pbYM8S4_PXRn",
     substackUrl: "",
     instagram: "https://www.instagram.com/tearte.astrologia/",
     threads: "https://www.threads.net/@tearteastrologia",
@@ -143,8 +144,8 @@ window.TEARTE_SITE_CONFIG = {
       num: "05",
       name: "Consultoria Criadora",
       subtitle: "Acompanhamento de 4 sessões + Mapa da Identidade Criadora",
-      amount: 997.00,
-      priceLabel: "R$ 997",
+      amount: 498.00,
+      priceLabel: "R$ 498",
       format: "4 sessões + Mapa da Identidade Criadora",
       category: "criacao",
       featured: false,

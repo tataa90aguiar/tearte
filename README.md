@@ -9,7 +9,7 @@ Site oficial da **TEARTE**, escola de criadores com base na astrologia prática,
 - `servicos/consulta-mapa-natal/` — Página dedicada: Consulta Online 1h (R$ 149) + vídeo do YouTube
 - `servicos/revolucao-solar/` — Página dedicada: Revolução Solar (R$ 198) + vídeo do YouTube
 - `servicos/sinastria/` — Página dedicada: Sinastria (R$ 222) + vídeo do YouTube
-- `servicos/consultoria-criadora/` — Página dedicada: Consultoria Criadora (R$ 997)
+- `servicos/consultoria-criadora/` — Página dedicada: Consultoria Criadora (R$ 498)
 - `en/index.html` — Home (EN)
 - `en/services/index.html` — Services (EN)
 - `config.js` — Arquivo único de configuração (chaves Pix, links da InfinitePay, Hotmart, Google Calendar, WhatsApp, IDs de vídeo do YouTube, Meta Pixel e GA4)

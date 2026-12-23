@@ -1425,6 +1425,71 @@ p {
   gap: 12px;
 }
 
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid var(--rule-dark);
+  background: rgba(45, 9, 34, 0.72);
+  border-radius: var(--radius-sm);
+}
+
+.nl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nl-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--peach);
+}
+
+.nl-field input {
+  width: 100%;
+  padding: 13px 14px;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--plum);
+  background: var(--cream);
+  border: 1px solid rgba(255, 225, 207, 0.45);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s var(--ease);
+}
+
+.nl-field input::placeholder {
+  color: rgba(32, 0, 23, 0.52);
+}
+
+.nl-field input:focus {
+  outline: 2px solid var(--solar);
+  outline-offset: 1px;
+  border-color: var(--solar);
+}
+
+.nl-privacy {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--peach-muted);
+}
+
+.nl-status {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--peach);
+  padding: 10px 12px;
+  border-left: 2px solid var(--solar);
+  background: rgba(255, 152, 0, 0.08);
+}
+
+.nl-status[hidden] {
+  display: none !important;
+}
+
 .on-light .journal-status,
 .on-peach .journal-status {
   border-color: var(--rule-light);

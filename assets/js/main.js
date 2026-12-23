@@ -75,7 +75,7 @@
   }
 
   function buildMailtoUrl(subject, body) {
-    var email = CFG.CONTACT_EMAIL || "astrologathais@jim.com";
+    var email = CFG.CONTACT_EMAIL || "contato@tearteastrologia.com.br";
     return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
@@ -160,6 +160,19 @@
         });
       });
     });
+
+    var nlForm = document.getElementById("tearte-newsletter-form");
+    if (nlForm) {
+      if (links.newsletterFormAction) {
+        nlForm.setAttribute("action", links.newsletterFormAction);
+      }
+      nlForm.addEventListener("submit", function () {
+        track("newsletter_signup", { language: LANG, list: "newsletter_site" });
+        if (typeof window.fbq === "function") {
+          try { window.fbq("track", "Lead", { content_name: "Newsletter TEARTE" }); } catch (_e) {}
+        }
+      });
+    }
   }
 
   /* ========================================================================
