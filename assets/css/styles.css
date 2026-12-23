@@ -1820,3 +1820,708 @@ p {
   font-size: 0.88rem;
   color: var(--ink-muted);
 }
+
+/* ==========================================================================
+   Conversion Upgrade: Portraits, 4 Elements, Value Pack, Testimonials,
+   Comparison Table, Curriculum, Coupon Box, Modal Guarantee, Legal Prose
+   ========================================================================== */
+
+/* About Portrait Grid */
+.about-portrait-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .about-portrait-grid {
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 56px;
+    align-items: center;
+  }
+}
+
+.portrait-frame {
+  border: 1px solid var(--rule-light);
+  background: var(--plum);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.on-dark .portrait-frame,
+.on-wine .portrait-frame {
+  border-color: var(--rule-dark);
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-caption {
+  padding: 12px 16px;
+  background: var(--plum);
+  color: var(--peach);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.portrait-caption strong {
+  color: var(--solar);
+  font-weight: 700;
+}
+
+.author-strip {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-dark);
+}
+
+@media (min-width: 640px) {
+  .author-strip {
+    grid-template-columns: 96px 1fr;
+    gap: 22px;
+  }
+}
+
+.author-strip img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-dark);
+  display: block;
+}
+
+.author-strip-copy {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--peach-muted);
+}
+
+.author-strip-copy strong {
+  color: var(--peach);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.98rem;
+}
+
+/* 4 Elements Strip */
+.elements-wrap {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.on-dark .elements-wrap,
+.on-wine .elements-wrap {
+  border-top-color: var(--rule-dark);
+}
+
+.elements-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 24px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.on-dark .elements-grid,
+.on-wine .elements-grid {
+  border-top-color: var(--rule-dark);
+}
+
+@media (min-width: 620px) {
+  .elements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .elements-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.element-cell {
+  padding: 22px 18px 22px 0;
+  border-bottom: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.on-dark .element-cell,
+.on-wine .element-cell {
+  border-bottom-color: var(--rule-dark);
+}
+
+@media (min-width: 960px) {
+  .element-cell {
+    padding: 24px 22px 24px 0;
+  }
+  .element-cell:not(:first-child) {
+    padding-left: 22px;
+    border-left: 1px solid var(--rule-light);
+  }
+  .on-dark .element-cell:not(:first-child),
+  .on-wine .element-cell:not(:first-child) {
+    border-left-color: var(--rule-dark);
+  }
+}
+
+.element-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.on-dark .element-kicker,
+.on-wine .element-kicker {
+  color: var(--solar);
+}
+
+.element-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--plum);
+}
+
+.on-dark .element-title,
+.on-wine .element-title {
+  color: var(--peach);
+}
+
+.element-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.on-dark .element-desc,
+.on-wine .element-desc {
+  color: var(--peach-muted);
+}
+
+/* Value Pack Box ("Você recebe") */
+.value-pack-box {
+  border: 1px solid var(--rule-light);
+  border-left: 3px solid var(--solar);
+  background: var(--cream-alt);
+  padding: clamp(22px, 3.2vw, 32px);
+  margin-bottom: 36px;
+}
+
+.on-dark .value-pack-box,
+.on-wine .value-pack-box {
+  background: rgba(255, 225, 207, 0.05);
+  border-color: var(--rule-dark);
+  border-left-color: var(--solar);
+}
+
+.value-pack-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.value-pack-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  color: var(--plum);
+  line-height: 1.15;
+}
+
+.on-dark .value-pack-head h3,
+.on-wine .value-pack-head h3 {
+  color: var(--peach);
+}
+
+.value-pack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 28px;
+}
+
+@media (min-width: 720px) {
+  .value-pack-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.value-pack-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.on-dark .value-pack-list li,
+.on-wine .value-pack-list li {
+  color: var(--peach);
+}
+
+.value-pack-list li::before {
+  content: "✦";
+  color: var(--wine);
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.on-dark .value-pack-list li::before,
+.on-wine .value-pack-list li::before {
+  color: var(--solar);
+}
+
+.value-pack-note {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-light);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.on-dark .value-pack-note,
+.on-wine .value-pack-note {
+  border-top-color: var(--rule-dark);
+  color: var(--peach-muted);
+}
+
+.row-pack-pill {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--wine);
+  background: rgba(84, 19, 23, 0.06);
+  border: 1px solid rgba(84, 19, 23, 0.16);
+  padding: 4px 10px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+/* Comparison Table */
+.compare-table-wrap {
+  overflow-x: auto;
+  margin-top: 24px;
+  border-top: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.compare-table th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wine);
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.compare-table td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--rule-light);
+  vertical-align: top;
+  color: var(--ink-body);
+  line-height: 1.5;
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-table td strong {
+  color: var(--plum);
+}
+
+.compare-table a.compare-link {
+  color: var(--plum);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--solar);
+}
+
+.compare-table a.compare-link:hover {
+  color: var(--wine);
+}
+
+/* Editorial Testimonials Grid */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+@media (min-width: 760px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 44px;
+  }
+}
+
+.testimonials-grid.cols-3 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 880px) {
+  .testimonials-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 36px;
+  }
+}
+
+.quote-item {
+  border-left: 2px solid var(--solar);
+  padding: 4px 0 6px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.quote-item blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.8vw, 1.44rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.42;
+  color: var(--plum);
+}
+
+.on-dark .quote-item blockquote,
+.on-wine .quote-item blockquote {
+  color: var(--peach);
+}
+
+.quote-source {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.on-dark .quote-source,
+.on-wine .quote-source {
+  color: var(--solar);
+}
+
+/* Curriculum Modules (Ciclo Criador) */
+.curriculum-list {
+  border-top: 1px solid var(--rule-light);
+  margin-top: 24px;
+}
+
+.module-item {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.module-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.module-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.module-meta {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.module-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 600;
+  color: var(--plum);
+  line-height: 1.15;
+}
+
+.module-toggle-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--wine);
+  font-weight: 400;
+  transition: transform 0.2s var(--ease);
+}
+
+.module-item[open] .module-toggle-icon {
+  transform: rotate(45deg);
+}
+
+.lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 22px;
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 0.94rem;
+  color: var(--ink-body);
+  padding: 8px 0 8px 16px;
+  border-left: 1px solid var(--rule-light);
+}
+
+.lesson-dur {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lesson-bonus-tag {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  background: var(--solar);
+  color: var(--plum);
+  border-radius: 999px;
+}
+
+/* Coupon Callout (Solar background ALWAYS with #200017 dark text!) */
+.coupon-box {
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: rgba(255, 152, 0, 0.14);
+  border: 1px solid var(--solar);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coupon-box-line {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--peach);
+}
+
+.on-light .coupon-box-line,
+.on-cream-alt .coupon-box-line {
+  color: var(--plum);
+}
+
+.coupon-box-line strong {
+  color: var(--solar);
+}
+
+.on-light .coupon-box-line strong,
+.on-cream-alt .coupon-box-line strong {
+  color: var(--wine);
+}
+
+.coupon-code-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--solar);
+  color: var(--plum);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+}
+
+.coupon-feedback {
+  font-size: 0.8rem;
+  color: var(--peach-muted);
+}
+
+.on-light .coupon-feedback,
+.on-cream-alt .coupon-feedback {
+  color: var(--wine);
+}
+
+/* Trust Strip & Booking Panel Extras */
+.panel-precheck {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--peach-muted);
+}
+
+.panel-precheck a {
+  color: var(--peach);
+  text-decoration: none;
+  border-bottom: 1px solid var(--solar);
+}
+
+.panel-precheck a:hover {
+  color: var(--solar);
+}
+
+.panel-guarantee {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--peach-muted);
+  border-top: 1px solid var(--rule-dark);
+  padding-top: 10px;
+}
+
+.modal-precheck {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: var(--cream-alt);
+  border-left: 2px solid var(--solar);
+  font-size: 0.84rem;
+  color: var(--ink-body);
+}
+
+.modal-guarantee {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-light);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.modal-guarantee strong {
+  color: var(--plum);
+}
+
+/* Footer legal links */
+.footer-legal-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-legal-links a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 225, 207, 0.25);
+}
+
+.footer-legal-links a:hover {
+  color: var(--peach);
+  border-bottom-color: var(--solar);
+}
+
+/* Legal Pages Prose */
+.legal-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-body);
+}
+
+.legal-prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  color: var(--plum);
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.legal-prose h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.legal-prose ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.legal-prose a {
+  color: var(--wine);
+  font-weight: 600;
+}
+
+/* Price Offer Card (Ciclo Criador) */
+.offer-split-box {
+  border: 1px solid var(--rule-dark);
+  border-top: 3px solid var(--solar);
+  padding: clamp(28px, 4vw, 44px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .offer-split-box {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+  }
+}
+
+.offer-price-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.offer-price-main {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--peach);
+}
+
+.offer-price-sub {
+  font-size: 0.9rem;
+  color: var(--peach-muted);
+}

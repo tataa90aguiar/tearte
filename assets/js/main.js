@@ -121,10 +121,12 @@
       } else if (key === "planner-en-page") {
         el.setAttribute("href", links.plannerEnPage || "#");
       } else if (key === "ciclo-criador") {
+        el.setAttribute("href", links.cicloCriadorUrl || "https://tearteastrologia.com.br/ciclo-criador/");
+      } else if (key === "ciclo-criador-checkout") {
         el.setAttribute(
           "href",
-          links.cicloCriadorUrl ||
-            buildWhatsAppUrl("Olá! Quero saber mais sobre o curso Ciclo Criador da TEARTE.")
+          links.cicloCriadorCheckout ||
+            "https://pay.hotmart.com/E107999587X?off=agc4wpbw"
         );
       } else if (key === "calendar") {
         el.setAttribute("href", CFG.GOOGLE_CALENDAR_URL || "#");
@@ -145,8 +147,8 @@
           el.setAttribute(
             "href",
             LANG === "en"
-              ? buildWhatsAppUrl("Hi! Please let me know when the TEARTE Creative Newsletter opens.")
-              : buildWhatsAppUrl("Olá! Quero ser avisada quando a Newsletter Mensal Criativa da TEARTE abrir.")
+              ? buildWhatsAppUrl("Hi! Please let me know when the TEARTE Newsletter opens.")
+              : buildWhatsAppUrl("Olá! Quero ser avisada sobre a Newsletter TEARTE.")
           );
         }
       }
@@ -210,6 +212,13 @@
         detailLinkHtml = '<a href="./' + escapeHtml(svc.slug) + '/" class="text-link row-detail-link">' + detailLabel + "</a>";
       }
 
+      var packPillHtml = "";
+      if (svc.includesFullPack) {
+        packPillHtml = LANG === "en"
+          ? '<p class="row-pack-pill">✦ Includes video recording + PDF + Notion notebook + Guia das Estrelas e-book + exercises</p>'
+          : '<p class="row-pack-pill">✦ Inclui vídeo + PDF + Notion + Guia das Estrelas + exercícios criativos</p>';
+      }
+
       return (
         '<article class="editorial-row' + featuredClass + '" data-service-id="' + escapeHtml(svc.id) + '" data-category="' + escapeHtml(svc.category || "all") + '">' +
           '<div class="row-num" aria-hidden="true">' + escapeHtml(svc.num) + "</div>" +
@@ -220,6 +229,7 @@
             "</div>" +
             '<div class="row-meta">' + escapeHtml(svc.format) + " • " + escapeHtml(svc.subtitle) + "</div>" +
             '<p class="row-desc">' + escapeHtml(svc.description) + "</p>" +
+            packPillHtml +
             (deliverablesHtml ? '<ul class="row-deliverables">' + deliverablesHtml + "</ul>" : "") +
           "</div>" +
           '<div class="row-side">' +
@@ -395,8 +405,21 @@
           "Pedir link de cartão (InfinitePay) no WhatsApp" +
         "</a>";
 
+    var precheckHtml = svc.requiresCalendar
+      ? '<p class="modal-precheck">Quer conferir a agenda antes de pagar? <a href="' + escapeHtml(CFG.GOOGLE_CALENDAR_URL) + '" target="_blank" rel="noopener" class="text-link js-track-calendar" data-service-id="' + escapeHtml(svc.id) + '">Ver horários disponíveis no Google Calendar →</a></p>'
+      : "";
+
     var step2Html = "";
-    if (svc.requiresCalendar) {
+    if (svc.calendarOptional) {
+      step2Html =
+        '<div class="modal-step">' +
+          '<div class="modal-step-title"><span class="modal-step-badge">2</span> Chamada ao vivo (opcional) ou áudio</div>' +
+          '<p class="modal-note">' + escapeHtml(svc.calendarNote || "Se preferir chamada ao vivo, escolha seu horário no Google Calendar. Se optar por áudio gravado, basta enviar suas perguntas no WhatsApp.") + "</p>" +
+          '<a href="' + escapeHtml(CFG.GOOGLE_CALENDAR_URL) + '" target="_blank" rel="noopener" class="btn btn-outline-dark btn-block js-track-calendar" data-service-id="' + escapeHtml(svc.id) + '">' +
+            "Escolher horário no Google Calendar (opcional)" +
+          "</a>" +
+        "</div>";
+    } else if (svc.requiresCalendar) {
       step2Html =
         '<div class="modal-step">' +
           '<div class="modal-step-title"><span class="modal-step-badge">2</span> Escolha seu horário</div>' +
@@ -414,8 +437,8 @@
     } else {
       step2Html =
         '<div class="modal-step">' +
-          '<div class="modal-step-title"><span class="modal-step-badge">2</span> Sem agendamento de agenda</div>' +
-          '<p class="modal-note">Entrega assíncrona por áudio e texto no WhatsApp — você não precisa marcar horário no Google Calendar.</p>' +
+          '<div class="modal-step-title"><span class="modal-step-badge">2</span> Formato flexível</div>' +
+          '<p class="modal-note">Combinamos o formato diretamente no WhatsApp após a confirmação do pagamento.</p>' +
         "</div>";
     }
 
@@ -426,6 +449,7 @@
     var step3Num = "3";
 
     return (
+      precheckHtml +
       '<div class="modal-step">' +
         '<div class="modal-step-title"><span class="modal-step-badge">1</span> Escolha como pagar</div>' +
         '<div class="pay-tabs" role="tablist">' +
@@ -456,7 +480,8 @@
         '<a href="' + escapeHtml(buildWhatsAppUrl(waMsg)) + '" target="_blank" rel="noopener" class="btn btn-primary btn-block js-track-whatsapp" data-service-id="' + escapeHtml(svc.id) + '">' +
           "Enviar comprovante e dados no WhatsApp" +
         "</a>" +
-      "</div>"
+      "</div>" +
+      '<p class="modal-guarantee"><strong>Garantia TEARTE:</strong> se nenhum horário da agenda encaixar após o pagamento, remarcamos juntas ou devolvemos 100% do valor. Sessões ao vivo contam com 1 remarcação gratuita com 24h de aviso.</p>'
     );
   }
 
@@ -471,7 +496,10 @@
           '<a href="' + escapeHtml(buildMailtoUrl("TEARTE Booking — " + svc.name + " (" + svc.priceLabel + ")", svc.waConfirmHint)) + '" class="btn btn-outline-dark btn-sm js-track-email" data-service-id="' + escapeHtml(svc.id) + '">Request via Email</a>' +
         "</div>";
 
+    var precheckEn = '<p class="modal-precheck">Want to check availability before paying? <a href="' + escapeHtml(CFG.GOOGLE_CALENDAR_URL) + '" target="_blank" rel="noopener" class="text-link js-track-calendar" data-service-id="' + escapeHtml(svc.id) + '">View available slots on Google Calendar →</a></p>';
+
     return (
+      precheckEn +
       '<div class="modal-step">' +
         '<div class="modal-step-title"><span class="modal-step-badge">1</span> Payment (USD)</div>' +
         paymentHtml +
@@ -480,7 +508,7 @@
         '<div class="modal-step-title"><span class="modal-step-badge">2</span> Schedule &amp; Details</div>' +
         '<p class="modal-note">' + escapeHtml(svc.calendarNote || "") + "</p>" +
         '<a href="' + escapeHtml(CFG.GOOGLE_CALENDAR_URL) + '" target="_blank" rel="noopener" class="btn btn-outline-dark btn-block js-track-calendar" data-service-id="' + escapeHtml(svc.id) + '">' +
-          "Pick a time on Google Calendar" +
+          (svc.calendarOptional ? "Pick a time on Google Calendar (optional)" : "Pick a time on Google Calendar") +
         "</a>" +
       "</div>" +
       '<div class="modal-step">' +
@@ -489,7 +517,8 @@
         '<a href="' + escapeHtml(buildWhatsAppUrl(svc.waConfirmHint)) + '" target="_blank" rel="noopener" class="btn btn-dark btn-block js-track-whatsapp" data-service-id="' + escapeHtml(svc.id) + '">' +
           "Confirm on WhatsApp" +
         "</a>" +
-      "</div>"
+      "</div>" +
+      '<p class="modal-guarantee"><strong>TEARTE Guarantee:</strong> if no available time slot fits your schedule after payment, we will reschedule together or issue a 100% refund. Live sessions include 1 free reschedule with 24h notice.</p>'
     );
   }
 
@@ -618,6 +647,42 @@
     });
   }
 
+  function initCouponCopy() {
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target.closest(".js-copy-coupon");
+      if (!btn) return;
+      var code = btn.getAttribute("data-coupon") || (CFG.LINKS && CFG.LINKS.cicloCriadorCoupon) || "PRIMEIRAS10";
+      var feedbackId = btn.getAttribute("data-feedback-id");
+      var feedback = feedbackId ? document.getElementById(feedbackId) : null;
+      var originalLabel = btn.getAttribute("data-original-label") || btn.textContent;
+      if (!btn.getAttribute("data-original-label")) btn.setAttribute("data-original-label", originalLabel);
+
+      function done() {
+        btn.textContent = "Cupom " + code + " copiado ✓";
+        if (feedback) feedback.textContent = "Cole " + code + " no campo 'Tem um cupom de desconto?' na Hotmart.";
+        track("copy_coupon", { coupon: code, language: LANG });
+        setTimeout(function () {
+          btn.textContent = originalLabel;
+        }, 3000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(done);
+      } else {
+        var tmp = document.createElement("textarea");
+        tmp.value = code;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "absolute";
+        tmp.style.left = "-9999px";
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); } catch (_e) {}
+        document.body.removeChild(tmp);
+        done();
+      }
+    });
+  }
+
   /* ========================================================================
      Init
      ======================================================================== */
@@ -629,6 +694,7 @@
     initLiteYouTube();
     initFilters();
     initModalListeners();
+    initCouponCopy();
 
     // Permitir abrir um serviço direto via hash (#servico=consulta-1h)
     var hash = window.location.hash || "";

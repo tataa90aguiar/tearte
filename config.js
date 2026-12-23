@@ -25,8 +25,9 @@ window.TEARTE_SITE_CONFIG = {
     plannerPtCheckout: "https://pay.hotmart.com/B109033269P",
     plannerEnPage: "https://planner.tearteastrologia.com.br/en/",
     plannerEnCheckout: "",
-    cicloCriadorUrl: "https://go.hotmart.com/E107999587X",
+    cicloCriadorUrl: "https://tearteastrologia.com.br/ciclo-criador/",
     cicloCriadorCheckout: "https://pay.hotmart.com/E107999587X?off=agc4wpbw",
+    cicloCriadorCoupon: "PRIMEIRAS10",
     newsletterFormAction: "https://33a387c1.sibforms.com/serve/MUIFAIuYfrdWl_iZOy69IRJcJ0Z1-SY1YaEU3wXbo3xf6mlY54SCYo-x8Kb7GskAsefbfV76_mNABv2WhoF3jdIC6tgoFnUpWHgUWdsK7VDyzk6XKvj8IbaGPHbpSG9iC8sOScu8jdt-6LFsvYdWImxdKGxBHIpMAKZCEmkCmRNCI3T611cUCcI7ej9WLbHE1bt6pbYM8S4_PXRn",
     substackUrl: "",
     instagram: "https://www.instagram.com/tearte.astrologia/",
@@ -43,23 +44,26 @@ window.TEARTE_SITE_CONFIG = {
       subtitle: "Clareza prática para escolhas e direção do ano",
       amount: 98.00,
       priceLabel: "R$ 98",
-      format: "Áudio e texto no WhatsApp",
+      format: "Áudio gravado ou chamada ao vivo + fotos da tiragem",
       category: "direcao",
       featured: false,
       badge: "",
-      requiresCalendar: false,
+      includesFullPack: false,
+      requiresCalendar: true,
+      calendarOptional: true,
+      calendarNote: "Se preferir chamada ao vivo, escolha seu horário no Google Calendar. Se optar por entrega em áudio gravado, basta enviar suas perguntas no WhatsApp.",
       isApplication: false,
       txid: "TEARTETAROT27",
       infinitePayUrl: "",
       youtubeId: "",
       youtubeTitle: "",
-      description: "Uma leitura direta e estruturada para enxergar prioridades, tensões e oportunidades reais do seu momento em 2027. Ideal para quem precisa de clareza objetiva sem precisar marcar uma chamada ao vivo.",
+      description: "Uma leitura direta e estruturada para enxergar prioridades, tensões e caminhos reais do seu ciclo em 2027. Você escolhe o formato: áudio gravado ou chamada ao vivo (com gravação) + fotos da tiragem.",
       deliverables: [
-        "Resposta completa em áudios organizados + resumo em texto no WhatsApp",
-        "Foco em escolhas práticas, energia do ciclo e próximos passos",
-        "Prazo de envio combinado na confirmação do comprovante"
+        "Áudio gravado completo OU chamada ao vivo (com gravação)",
+        "Fotos da tiragem enviadas no WhatsApp",
+        "Clareza prática sobre prioridades, escolhas e próximos passos em 2027"
       ],
-      waConfirmHint: "Envie seu nome completo, data de nascimento, o comprovante do pagamento e as perguntas/temas que deseja investigar no Tarot."
+      waConfirmHint: "Envie seu nome completo, data de nascimento, comprovante do pagamento, se prefere áudio ou chamada ao vivo (com o horário escolhido) e as perguntas/temas para o Tarot."
     },
     {
       id: "consulta-1h",
@@ -73,7 +77,9 @@ window.TEARTE_SITE_CONFIG = {
       category: "mapa",
       featured: true,
       badge: "Mais procurada",
+      includesFullPack: true,
       requiresCalendar: true,
+      calendarOptional: false,
       isApplication: false,
       txid: "TEARTECONS1H",
       infinitePayUrl: "",
@@ -81,9 +87,9 @@ window.TEARTE_SITE_CONFIG = {
       youtubeTitle: "Astrologia para criadoras: o mapa natal como ferramenta de autocriação",
       description: "O encontro mais completo para quem quer visão imediata e aplicável. Investigamos seu Mapa Natal ou os trânsitos de 2027 com linguagem simbólica clara e encerramos com 3 perguntas objetivas no Tarot.",
       deliverables: [
-        "Sessão individual ao vivo (1h) por videochamada",
-        "Leitura prática do Mapa Natal ou Previsão 2027",
-        "3 perguntas diretas no Tarot ao final da conversa"
+        "Sessão individual ao vivo (1h) por videochamada + gravação em vídeo",
+        "Leitura prática do Mapa Natal ou Previsão 2027 + 3 perguntas diretas no Tarot",
+        "Pacote completo incluso: gravação em vídeo + PDF + caderno no Notion + e-book Guia das Estrelas + exercícios criativos"
       ],
       waConfirmHint: "Envie seu nome completo, comprovante do pagamento, horário escolhido no Google Calendar, data/hora/cidade de nascimento e suas 3 perguntas para o Tarot."
     },
@@ -99,7 +105,9 @@ window.TEARTE_SITE_CONFIG = {
       category: "mapa",
       featured: false,
       badge: "",
+      includesFullPack: true,
       requiresCalendar: true,
+      calendarOptional: false,
       isApplication: false,
       txid: "TEARTEREVSOL",
       infinitePayUrl: "",
@@ -107,9 +115,9 @@ window.TEARTE_SITE_CONFIG = {
       youtubeTitle: "Revolução Solar: Os 4 Pilares que Definem o Seu Ano",
       description: "O mapa do seu ano pessoal, válido de um aniversário ao outro. Organiza prioridades, janelas de movimento, desafios e aprendizados centrais para você planejar projetos e rotina no ritmo certo.",
       deliverables: [
-        "Sessão individual ao vivo (1h30) por videochamada",
+        "Sessão individual ao vivo (1h30) por videochamada + gravação em vídeo",
         "Análise completa da Revolução Solar + trânsitos do ano pessoal",
-        "Direcionamentos práticos por áreas de foco e ritmo"
+        "Pacote completo incluso: gravação em vídeo + PDF + caderno no Notion + e-book Guia das Estrelas + exercícios criativos"
       ],
       waConfirmHint: "Envie seu nome completo, comprovante do pagamento, horário escolhido no Google Calendar, data/hora/cidade de nascimento e a cidade onde passou (ou vai passar) o último aniversário."
     },
@@ -125,7 +133,9 @@ window.TEARTE_SITE_CONFIG = {
       category: "relacoes",
       featured: false,
       badge: "",
+      includesFullPack: true,
       requiresCalendar: true,
+      calendarOptional: false,
       isApplication: false,
       txid: "TEARTESINAST",
       infinitePayUrl: "",
@@ -134,8 +144,8 @@ window.TEARTE_SITE_CONFIG = {
       description: "A leitura comparada entre dois mapas (parceria afetiva, sociedade ou conexão criativa). Mostra pontos naturais de fluidez, onde surgem ruídos de comunicação e quais acordos sustentam a relação.",
       deliverables: [
         "Sessão ao vivo (2h) — individual ou com as duas pessoas",
-        "Comparação prática de ritmos, valores e linguagem afetiva/criativa",
-        "Mapeamento de acordos e pontos de atenção"
+        "Comparação prática de ritmos, valores, acordos e linguagem afetiva/criativa",
+        "Pacote completo incluso: gravação em vídeo + PDF + caderno no Notion + e-book Guia das Estrelas + exercícios criativos"
       ],
       waConfirmHint: "Envie o comprovante do pagamento, horário escolhido no Google Calendar e os dados completos de nascimento (data, hora e cidade) das duas pessoas."
     },
@@ -151,7 +161,9 @@ window.TEARTE_SITE_CONFIG = {
       category: "criacao",
       featured: false,
       badge: "Sob conversa inicial",
+      includesFullPack: true,
       requiresCalendar: false,
+      calendarOptional: false,
       isApplication: true,
       txid: "TEARTECONSCRI",
       infinitePayUrl: "",
@@ -159,9 +171,9 @@ window.TEARTE_SITE_CONFIG = {
       youtubeTitle: "",
       description: "Processo estruturado para mulheres que vivem da própria agenda e querem organizar identidade criadora, voz, ritmo de trabalho e projetos autorais usando o mapa astral como bússola prática.",
       deliverables: [
-        "4 sessões individuais de acompanhamento e estruturação",
-        "Mapa da Identidade Criadora personalizado",
-        "Plano de ação alinhado ao seu ritmo e calendário"
+        "4 sessões individuais de acompanhamento e estruturação + Mapa da Identidade Criadora",
+        "Plano de ação alinhado ao seu ritmo e calendário",
+        "Pacote completo incluso: gravação em vídeo + PDF + caderno no Notion + e-book Guia das Estrelas + exercícios criativos"
       ],
       waConfirmHint: "Conte brevemente o momento dos seus projetos criativos e envie o comprovante (se já tiver concluído o pagamento) ou peça para alinharmos as datas antes de reservar."
     }
@@ -175,17 +187,19 @@ window.TEARTE_SITE_CONFIG = {
       subtitle: "Focused clarity for your choices, timing, and next steps",
       amount: 55.00,
       priceLabel: "US$ 55",
-      format: "Online Call or Audio",
+      format: "Live Call or Recorded Audio + Spread Photos",
       featured: false,
       badge: "",
+      includesFullPack: false,
       requiresCalendar: true,
-      calendarNote: "If you prefer a live online call, choose a slot on Google Calendar below. For audio delivery, simply share your questions via WhatsApp or email.",
+      calendarOptional: true,
+      calendarNote: "If you prefer a live online call, choose a slot on Google Calendar below. For recorded audio delivery, simply share your questions via WhatsApp or email.",
       checkoutUrl: "",
-      description: "A clear, grounded Tarot reading designed to surface your real priorities, blind spots, and practical options for 2027. Available as a live call or recorded audio delivery — zero fluff, pure direction.",
+      description: "A clear, grounded Tarot reading designed to surface your real priorities, blind spots, and practical options for 2027. Delivered as a live call (recorded) or recorded audio — plus photos of your spread.",
       deliverables: [
-        "Live online call or structured recorded audio",
-        "Non-deterministic, practical symbolic guidance",
-        "Focused on real choices, creative energy, and timing"
+        "Recorded audio OR live online call recording",
+        "Photos of your Tarot spread",
+        "Grounded, non-deterministic guidance for priorities and timing in 2027"
       ],
       waConfirmHint: "Hi Thaís! I'd like to book the Tarot Reading 2027 (US$ 55). Please send the payment link so I can confirm my reading."
     },
@@ -196,17 +210,19 @@ window.TEARTE_SITE_CONFIG = {
       subtitle: "Your natal chart translated into a practical creative compass",
       amount: 77.00,
       priceLabel: "US$ 77",
-      format: "1h Live Online Session",
+      format: "1h Live Online Session + Full Study Pack",
       featured: true,
       badge: "Most Popular",
+      includesFullPack: true,
       requiresCalendar: true,
+      calendarOptional: false,
       calendarNote: "Pick your preferred time slot on Google Calendar — times are automatically converted to your local timezone.",
       checkoutUrl: "",
       description: "A one-hour live session translating your birth chart into a structured, practical guide for how you think, decide, create, and manage your energy. Astrology as a tool for clarity, never a fixed sentence.",
       deliverables: [
-        "1-hour live 1:1 online video session",
-        "Practical walkthrough of your core chart dynamics and current cycles",
-        "Space for your key questions and creative planning"
+        "1-hour live 1:1 online video session + full video recording",
+        "Reading PDF + Notion study notebook with your detailed birth chart",
+        "Guia das Estrelas e-book + practical creative exercises"
       ],
       waConfirmHint: "Hi Thaís! I'd like to book the Birth Chart Reading (US$ 77). Please send the payment link so I can confirm my session."
     }
