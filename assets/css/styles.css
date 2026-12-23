@@ -846,7 +846,8 @@ p {
 }
 
 .on-light .spec-column,
-.on-peach .spec-column {
+.on-peach .spec-column,
+.on-cream-alt .spec-column {
   border-top-color: var(--rule-light);
 }
 
@@ -861,7 +862,8 @@ p {
 }
 
 .on-light .spec-item,
-.on-peach .spec-item {
+.on-peach .spec-item,
+.on-cream-alt .spec-item {
   border-bottom-color: var(--rule-light);
 }
 
@@ -874,7 +876,8 @@ p {
 }
 
 .on-light .spec-label,
-.on-peach .spec-label {
+.on-peach .spec-label,
+.on-cream-alt .spec-label {
   color: var(--wine);
 }
 
@@ -885,7 +888,8 @@ p {
 }
 
 .on-light .spec-value,
-.on-peach .spec-value {
+.on-peach .spec-value,
+.on-cream-alt .spec-value {
   color: var(--plum);
 }
 
@@ -1857,6 +1861,7 @@ p {
 .portrait-frame img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
@@ -1899,6 +1904,7 @@ p {
 
 .author-strip img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
